@@ -1,0 +1,24 @@
+# Maintainer: gurv1r <104674196+gurv1r@users.noreply.github.com>
+pkgname=lyricast-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Shows the lyric you are hearing on your Discord profile"
+arch=(x86_64 aarch64)
+url="https://github.com/gurv1r/lyricast"
+license=(MIT)
+optdepends=('playerctl: find the names of your music players')
+provides=(lyricast)
+conflicts=(lyricast)
+install=lyricast.install
+source_x86_64=("$url/releases/download/v$pkgver/lyricast-v$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("$url/releases/download/v$pkgver/lyricast-v$pkgver-linux-aarch64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+    cd "lyricast-v$pkgver-linux-$CARCH"
+    install -Dm755 lyricast "$pkgdir/usr/bin/lyricast"
+    sed 's|%h/.local/bin|/usr/bin|' lyricast.service | install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/lyricast.service"
+    install -Dm644 config.example.toml README.md -t "$pkgdir/usr/share/doc/lyricast"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}

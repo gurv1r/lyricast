@@ -25,6 +25,14 @@ pub struct Track {
     pub url: Option<String>,
 }
 
+impl Track {
+    /// The same song, though the player may since have corrected its details:
+    /// Spotify first gives a rounded length, then the real one.
+    pub fn same_song(&self, other: &Track) -> bool {
+        self.title == other.title && self.artists == other.artists && self.album == other.album && self.url == other.url
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Playing {
     pub track: Track,
@@ -188,6 +196,23 @@ async fn session(players: &[String], tx: &watch::Sender<Option<Playing>>) -> Res
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_corrected_length_is_the_same_song() {
+        let first = Track {
+            title: "Kettle Song".into(),
+            duration_ms: 234_000,
+            ..Default::default()
+        };
+        assert!(first.same_song(&Track {
+            duration_ms: 233_529,
+            ..first.clone()
+        }));
+        assert!(!first.same_song(&Track {
+            title: "Harbour".into(),
+            ..first.clone()
+        }));
+    }
 
     #[test]
     fn links_to_the_song() {

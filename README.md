@@ -12,16 +12,17 @@ song, the cover and a progress bar. It is a small background program for Linux.
 
 ## Install
 
-You need Linux with systemd, [Rust](https://rustup.rs), a Discord client and a
-music player.
+You need Linux with systemd, a Discord client and a music player.
 
 1. Create a free application at <https://discord.com/developers/applications>
    and copy its **Application ID**. It isn't a secret, and you don't need a bot.
-2. Build and install:
+2. Download the file for your computer from
+   [Releases](https://github.com/gurv1r/lyricast/releases/latest) (`x86_64` for
+   most PCs), then unpack and install it:
 
    ```sh
-   git clone https://github.com/gurv1r/lyricast
-   cd lyricast
+   tar xf lyricast-*.tar.gz
+   cd lyricast-*/
    ./install.sh
    ```
 
@@ -30,6 +31,9 @@ music player.
    ```sh
    systemctl --user restart lyricast
    ```
+
+To build it yourself instead, install [Rust](https://rustup.rs), clone this
+repository and run `./install.sh` there.
 
 It starts at every login from then on. Your Discord client must be allowed to
 share your activity.
@@ -51,11 +55,13 @@ Spotify as your status" in Discord's connection settings.
 
 ## What it works with
 
-Developed and used with [Spotifast](https://github.com/crmne/spotifast) and
-[Yapfast](https://github.com/yapfast/yapfast). It relies on two common standards,
-MPRIS for players and Discord's local Rich Presence socket for clients, so others
-should work too, but they haven't been tested. To follow another player, add its
-name to `players`; `playerctl -l` lists the names.
+| | Tested | Should work |
+|---|---|---|
+| **Players** | [Spotifast](https://github.com/crmne/spotifast), Spotify for Linux (Flatpak) | anything that `playerctl -l` lists: add its name to `players` |
+| **Discord** | [Yapfast](https://github.com/yapfast/yapfast), Vesktop | the official app, and others with a local Rich Presence socket |
+
+If you try another, please say how it went in an
+[issue](https://github.com/gurv1r/lyricast/issues).
 
 ## Where the lyrics come from
 

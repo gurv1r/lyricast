@@ -130,7 +130,7 @@ async fn run(config: Config) -> Result<()> {
                 }
             }
             Some(playing) => {
-                if song.as_ref() != Some(&playing.track) {
+                if !song.as_ref().is_some_and(|s| s.same_song(&playing.track)) {
                     song = Some(playing.track.clone());
                     cards = None;
                     shown = None;
@@ -182,7 +182,7 @@ async fn run(config: Config) -> Result<()> {
         }
         tokio::select! {
             changed = player.changed() => changed?,
-            Some((track, new)) = found.recv() => if song.as_ref() == Some(&track) && !from_spotify { cards = Some(new) },
+            Some((track, new)) = found.recv() => if song.as_ref().is_some_and(|s| s.same_song(&track)) && !from_spotify { cards = Some(new) },
             _ = tokio::time::sleep(if playing.is_some() && !from_spotify { sleep.min(LOOK_AGAIN) } else { sleep }) => {}
         }
     }

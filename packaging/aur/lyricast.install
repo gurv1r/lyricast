@@ -1,0 +1,10 @@
+post_install() {
+    cat <<'EOF'
+To set up lyricast:
+  1. Make a free application at https://discord.com/developers/applications
+  2. Put its Application ID in ~/.config/lyricast/config.toml:
+       client_id = "<the ID>"
+  3. systemctl --user enable --now lyricast
+Every setting: /usr/share/doc/lyricast/config.example.toml
+EOF
+}
