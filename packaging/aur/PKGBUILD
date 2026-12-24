@@ -9,11 +9,12 @@ license=(MIT)
 optdepends=('playerctl: find the names of your music players')
 provides=(lyricast)
 conflicts=(lyricast)
+options=(!strip !debug)
 install=lyricast.install
 source_x86_64=("$url/releases/download/v$pkgver/lyricast-v$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/lyricast-v$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+sha256sums_x86_64=('952e3f27dc8ed5aea2ba9b35a18a2905a170dd47f6437ca8158a36ab9f8f1fdb')
+sha256sums_aarch64=('d88383c4eaf109afb52442c5a47a95e979a2562e021ded537bcee7e3534b9871')
 
 package() {
     cd "lyricast-v$pkgver-linux-$CARCH"
