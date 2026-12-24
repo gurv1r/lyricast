@@ -1,0 +1,15 @@
+[Unit]
+Description=Lyrics on Discord
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/lyricast
+Restart=on-failure
+RestartSec=10
+# Bad settings don't mend themselves.
+RestartPreventExitStatus=78
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

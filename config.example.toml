@@ -1,0 +1,26 @@
+# Goes in ~/.config/lyricast/config.toml. Only client_id is needed; the rest
+# are the defaults. Restart lyricast after a change.
+
+# Your Discord application's ID. Make one, free, at
+# https://discord.com/developers/applications: New Application, then copy
+# "Application ID". It isn't a secret, and no bot or token is needed.
+client_id = ""
+
+# "Listening to <name>"
+name = "Spotify"
+
+# Players to follow, best first (part of the name `playerctl -l` prints).
+players = ["spotifast", "spotify"]
+
+# Lyrics late? Raise this. Early? Lower it.
+offset_ms = 400
+
+# Shortest time a card stays up. Under 4000, fast songs fall behind, because
+# Discord takes only 5 updates per 20 seconds.
+min_card_ms = 4000
+
+# Under your name in member lists: true = the lyric, false = the song.
+lyric_in_member_list = true
+
+# Characters that fit in one row of the card. Rows cut off? Lower this.
+row_chars = 32
