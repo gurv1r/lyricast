@@ -32,6 +32,16 @@ You need Linux with systemd, a Discord client and a music player.
    systemctl --user restart lyricast
    ```
 
+**On Arch**, you can replace step 2 with a package that pacman manages:
+
+```sh
+git clone https://github.com/gurv1r/lyricast
+cd lyricast/packaging/aur
+makepkg -si
+```
+
+Then do step 3, with `systemctl --user enable --now lyricast` to start it.
+
 To build it yourself instead, install [Rust](https://rustup.rs), clone this
 repository and run `./install.sh` there.
 
